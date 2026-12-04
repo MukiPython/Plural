@@ -10,8 +10,8 @@ consonants = 'bcdfghlmnpqrstvzwkj'
 vowels = 'aeiou'
 
 rule1 = ("ch", "sh", "x", "z", "o", "s", "ss") # Add "-es" for words that end with these
-special = {  # words enging in 'f' that do not add 's' and words whose plural form is irregular
-    "calf": "calfes",
+special = {  # words whose plurals are a bit weird
+    "calf": "calfes", # Words that end in 'f' but do not ass 's' at the end
     "elf": "elves",
     "half": "halves",
     "leaf": "leaves",
@@ -24,7 +24,7 @@ special = {  # words enging in 'f' that do not add 's' and words whose plural fo
     "thief": "thieves",
     "wife": "wives",
     "wolf": "wolves",
-    "child": "children",
+    "child": "children", # Irregular Plurals
     "person": "people",
     "mouse": "mice",
     "goose": "geese",
@@ -33,22 +33,39 @@ special = {  # words enging in 'f' that do not add 's' and words whose plural fo
     "sheep": "sheep",
     "salmon": "salmon",
     "tooth": "teeth",
-    "foot": "feet"
+    "foot": "feet",
+    "datum": "data", # Words that come from Latin and Greek use the plural form they have in their original language.
+    "crisis": "crises",
+    "basis": "bases",
+    "larva": "larvae",
+    "medium": "media",
+    "thesis": "theses",
+    "nucleus": "nuclei",
+    "formula": "formuae",
+    "curriculum": "curricula",
+    "analysis": "analyses",
+    "stimulus": "stimuli",
+    "criterion": "criteria",
+    "bacterium": "bacteria",
+    "hypothesis": "hypotheses",
+    "bacillus": "bacilli",
+    "phenomenon": "phenomena"
 }
+
 def add(word, letter): #Function to add letters to words
     word = list(word)
     word.append(letter)
     word = ''.join(word)
-    return green + word + reset
+    return green + word # Do not reset so the letter(s) added appear green, too
 
 def replace(word, index, replace):
     word = list(word)
     word[index] = replace
     word = ''.join(word)
-    return green + word + reset
+    return green + word
 
 def standard(word):
-    add(word, "s")
+    return add(word, "s")
 
 def about():
     about = """Hello! I'm Muhammad, a 15 years old programmer from Italy. I've been coding since i was 11, starting with
@@ -66,7 +83,7 @@ print("Enter a word to get its plural form, type 'exit' to exit, or 'about' for 
 
 while True:
     try:
-        word = input(green + ">>> " + reset)
+        word = input(green + ">>> " + reset).lower() # Grammar is case-insensitive, as far as i know
         if word == 'exit':
             print(green + "See you next time!" + reset)
             break
@@ -88,4 +105,6 @@ while True:
             print(standard(word))
             print("\n")
     except KeyboardInterrupt: # In case of control + c
+        print() # print an empty line so the user doesnt see '^CSee you next time!'
         print(green + "See you next time!" + reset)
+        break        
