@@ -90,7 +90,8 @@ while True:
         elif word == 'about':
             about()
         elif word in special:
-            print(special[word])
+            print(green + special[word] + reset)
+            print("\n")
         elif word[len(word)-1] == 'o' and word[len(word)-2] in vowels:
             print(add(word, "s"))
             print("\n")
