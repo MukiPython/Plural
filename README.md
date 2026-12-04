@@ -1,11 +1,32 @@
-# Plural: A simple python script that returns the plural form of a word.
+# Plural
 
-Plural is a simple, short python program that returns the plural form of a given word, following these rules:
+A simple Python script that returns the plural form of a word.
 
-1) Words enging in 's', 'ss', 'ch', 'sh', 'x', 'z' or 'o' with a consonant before form the plural by adding 'es'
-2) Words whose last letter is an 'o' and whose second-last letter is a consonat form the plural by adding 's'
-3) words whose last letter is a 'y' and whose second-last is a consonant form the plural by replacing the 'y' with an 'i' and adding 'es'
-4) Some words that end in 'f' or 'fe' replace the 'f' with a 'v' and add 'es' as 's', respectively
-5) All other words, except the irregular ones, form the plural by adding 's'
+Plural is a short Python program that returns the plural form of a given word, following the rules below.
 
-Made with ❤️ by Muhammad Ouedraogo
+## Rules
+
+1. Words ending in `s`, `ss`, `ch`, `sh`, `x`, `z`, or `o` with a consonant before the final `o` form the plural by adding `es`.
+2. Words whose last letter is `o` and whose second-to-last letter is a consonant form the plural by adding `s`.
+3. Words whose last letter is `y` and whose second-to-last letter is a consonant form the plural by replacing the `y` with `i` and adding `es`.
+4. Some words that end in `f` or `fe` replace the `f` with `v` and add `es`, or replace `fe` with `ves`, respectively.
+5. All other words, except irregular ones, form the plural by adding `s`.
+
+## How to run
+
+1. Clone this repository, or copy and paste the script into a file on your machine:
+
+   ```bash
+   git clone https://github.com/MukiPython/Plural
+   ```
+
+   If this doesn't work, install the correct version of Git for your operating system.
+
+2. Run the script with Python:
+
+   ```bash
+   cd Plural
+   python plural.py
+   ```
+
+Made with ❤️ by Muhammad Ouedraogo (using Human Intelligence (HI) only)
